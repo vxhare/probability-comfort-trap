@@ -408,11 +408,90 @@ def fluke_simulation(num_detection_methods: int = 100, base_probability: float =
     """)
 
 
+def time_buffer_simulation(daily_risk: float = 0.001, max_days: int = 365) -> None:
+    """
+    Simulate the Time Buffer Illusion.
+
+    People holding evidence think they're racing against an investigation.
+    They're actually accumulating random encounter risk every day.
+    """
+
+    print("\n" + "=" * 70)
+    print("TIME BUFFER ILLUSION SIMULATION")
+    print("'I'll get rid of it later. I have time.'")
+    print("=" * 70)
+
+    print(f"\nScenario: Holding incriminating evidence")
+    print(f"Daily random encounter risk: {daily_risk:.2%}")
+    print(f"(traffic stop, landlord, domestic call, accident, etc.)")
+    print()
+
+    # Show cumulative risk over time
+    print("CUMULATIVE RISK BY DAYS HOLDING EVIDENCE:")
+    print("-" * 50)
+
+    milestones = [1, 7, 14, 30, 60, 90, 180, 365]
+    for days in milestones:
+        cumulative = 1 - (1 - daily_risk) ** days
+        bar_len = int(cumulative * 40)
+        bar = "█" * bar_len
+        print(f"  {days:3d} days: {bar} {cumulative:.1%}")
+
+    # Simulate 1000 people holding evidence
+    print(f"\nSimulating 1000 people holding evidence for up to {max_days} days...")
+
+    caught_days = []
+    uncaught = 0
+
+    for _ in range(1000):
+        for day in range(1, max_days + 1):
+            if random.random() < daily_risk:
+                caught_days.append(day)
+                break
+        else:
+            uncaught += 1
+
+    caught = len(caught_days)
+
+    print(f"\nResults after {max_days} days:")
+    print(f"  Caught by random encounter: {caught} ({caught/10:.1f}%)")
+    print(f"  Still holding evidence: {uncaught} ({uncaught/10:.1f}%)")
+
+    if caught_days:
+        print(f"\n  Average days until caught: {statistics.mean(caught_days):.0f}")
+        print(f"  Median days until caught: {statistics.median(caught_days):.0f}")
+
+        # Show distribution
+        week1 = len([d for d in caught_days if d <= 7])
+        month1 = len([d for d in caught_days if d <= 30])
+        month3 = len([d for d in caught_days if d <= 90])
+
+        print(f"\n  Caught within 1 week: {week1} ({week1/10:.1f}%)")
+        print(f"  Caught within 1 month: {month1} ({month1/10:.1f}%)")
+        print(f"  Caught within 3 months: {month3} ({month3/10:.1f}%)")
+
+    print("\n" + "-" * 70)
+    print("THE ERROR:")
+    print("-" * 70)
+    print("""
+  They think:
+    [Crime] → [Investigation starts] → [Become suspect] → [Search] → [Caught]
+    "I have time before phase 3"
+
+  Reality:
+    [Crime] → [Random encounter could happen ANY DAY]
+
+  The traffic stop doesn't wait for the investigation.
+  The landlord doesn't wait for the warrant.
+  Every day holding evidence = another roll of the dice.
+    """)
+
+
 def show_all_models() -> None:
-    """Show all three probability trap models."""
+    """Show all four probability trap models."""
 
     print("\n" + "█" * 70)
-    print("   THE THREE PROBABILITY TRAPS")
+    print("   THE FOUR PROBABILITY TRAPS")
     print("█" * 70)
 
     print("""
@@ -446,7 +525,17 @@ def show_all_models() -> None:
 │ Example:   Unabomber (brother), kiss cam, random encounters         │
 └─────────────────────────────────────────────────────────────────────┘
 
-All three are FLUKES.
+┌─────────────────────────────────────────────────────────────────────┐
+│ MODEL 4: TIME BUFFER ILLUSION (Temporal Miscalculation)             │
+├─────────────────────────────────────────────────────────────────────┤
+│ You:       Hold evidence, planning to dispose "later"               │
+│ System:    Random encounters happen EVERY DAY, not on a timeline    │
+│ Math:      P(caught) = 1 - (1-daily_risk)^days_holding              │
+│ Error:     You think you're racing an investigation timeline        │
+│ Example:   Weapon in trunk, drugs in glovebox, body in freezer      │
+└─────────────────────────────────────────────────────────────────────┘
+
+All four are FLUKES.
 The only difference is whether you COULD have calculated the odds.
 You get caught either way.
     """)
@@ -456,3 +545,4 @@ if __name__ == "__main__":
     main()
     show_all_models()
     fluke_simulation(num_detection_methods=100, base_probability=0.001, years=50)
+    time_buffer_simulation(daily_risk=0.001, max_days=365)

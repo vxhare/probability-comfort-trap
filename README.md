@@ -23,9 +23,9 @@ And probability eventually wins.
 
 ---
 
-## The Three Probability Traps
+## The Four Probability Traps
 
-This project models three distinct mechanisms by which randomness catches people:
+This project models four distinct mechanisms by which randomness catches people:
 
 ### Model 1: Comfort Trap (Calculable Randomness)
 
@@ -62,6 +62,43 @@ Examples:  Brother recognizes writing, kiss cam, chance encounters
 ```
 
 **Real case:** Ted Kaczynski (Unabomber) evaded the FBI for 17 years. Caught when his brother David recognized his writing style in a manifesto published in the Washington Post. He defended against forensics, witnesses, and profiling. He didn't defend against his brother reading the newspaper.
+
+### Model 4: Time Buffer Illusion (Temporal Miscalculation)
+
+```
+You:       Hold evidence, planning to dispose of it "later"
+System:    Random encounters happen EVERY DAY, not on a timeline
+Math:      P(caught) = 1 - (1-daily_risk)^days_holding
+Error:     You think you're racing an investigation timeline
+Examples:  Weapon in trunk, drugs in glovebox, body in freezer
+```
+
+**The cognitive error:**
+
+They think risk is sequential:
+```
+[Crime] → [Investigation] → [Suspect ID] → [Search warrant] → [Caught]
+"I have time before they get to the search phase"
+```
+
+Reality is parallel:
+```
+[Crime] → [Random traffic stop could happen TODAY]
+        → [Landlord could enter TODAY]
+        → [Domestic dispute → cops called TODAY]
+        → [Car accident → vehicle searched TODAY]
+```
+
+**Real cases:** Countless murderers caught with the weapon still in their car during routine traffic stops. They assumed they had more time. The traffic stop didn't wait for the investigation.
+
+| Days Holding Evidence | Cumulative Risk (0.1%/day) |
+|----------------------|---------------------------|
+| 7 days | 0.7% |
+| 30 days | 3.0% |
+| 90 days | 8.6% |
+| 365 days | 30.6% |
+
+They think they're waiting out an investigation. They're actually accumulating random encounter risk. Every day = another roll of the dice.
 
 ---
 
